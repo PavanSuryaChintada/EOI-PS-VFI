@@ -1,0 +1,31 @@
+# Verification TODO — facts and URLs not yet confirmed on a live official page (R-18)
+
+- [before_arrival] https://sweden.se/work-business/working-in-sweden/before-you-move-to-sweden — fetch blocked (403); known only from a search snippet
+- [before_arrival] Migrationsverket: new family-ties rules from 1 October 2026 — only a headline was seen, details not read
+- [before_arrival] MDU arrival reception dates — change each semester; link to the page, do not copy the dates
+- [population_registration] Skatteverket processing time (5 vs 6 weeks) — search snippets conflict
+- [population_registration] Tax Agency ID cards stay valid for their full period after the move to Police-issued cards — snippet only
+- [housing] Internet/broadband and mobile SIM guidance — no verified official source found
+- [housing] https://www.mimer.nu/startsidan/language/english/ — fetch returned 503
+- [housing] https://konsumentverket.se/en/articles/renting-housing-as-a-sublet — 404; the advice that a sublet needs the landlord's written permission is unverified
+- [housing] VL ticket prices — not stated on the English page; do not show prices
+- [banking] https://www.bankid.com/en/individuals/get-bankid — page body not readable; requirements (personal identity number, issuing bank, ID) from snippet only
+- [banking] https://www.swish.nu/private/get-started — page body not readable; requirement of a Swedish bank account plus Mobile BankID from snippet only
+- [banking] Legal right to a basic payment account (Payment Services Directive) — snippet only
+- [healthcare] https://www.sosalarm.se/en/112-and-other-important-numbers/important-phone-numbers/112--swedens-emergency-number-for-urgent-assistance/ — DNS failure on fetch
+- [healthcare] Non-emergency numbers 114 14 (police) and 113 13 (crisis info) — snippet only (114 14 is confirmed on polisen.se only as the ID card booking line)
+- [healthcare] https://www.krisinformation.se/en/finding-help-and-services/important-phone-numbers/ — 404
+- [children_school] International schools in Västerås (Internationella Engelska Skolan Västerås, Carlforsska gymnasiet IB) — snippet only
+- [children_school] Grundskola school-choice window 10 Jan–7 Feb 2027 — snippet only, not on the fetched page
+- [children_school] https://skola.vasteras.se/gemensamt/english.html — 404
+- [higher_education] https://www.uhr.se/en/start/recognition-of-foreign-qualifications/how-to-apply-for-an-evaluation/faq/ — connection refused; "free" and "2–4 months" from snippet only
+- [higher_education] https://studyinsweden.se/plan-your-studies/how-to-apply/ — timeout; SEK 900 fee and the 8 bachelor's/4 master's limit from snippet only
+- [higher_education] Scholarships (SI Scholarship for Global Professionals) — call dates change yearly; not verified
+- [jobs] https://sweden.se/work-in-sweden — fetch blocked (403)
+- [jobs] https://www.workinsweden.se/ — 401; current domain of the Work in Sweden portal unclear
+- [jobs] Work permit salary threshold (90 % of median salary, SEK figure) — snippet only
+- [language] Red Cross Västerås language session times — the live page and a 2024 PDF differ; re-check each term
+- [community_embassy] Embassy of India consular phone hours — the consular-enquiries page says 15:00–16:00, a snippet from another embassy page says 12:00–13:00
+- [community_embassy] Embassy of India emergency line +46 73 484 4992 — third-party sites only
+- [community_embassy] Västerås Indians Swedish Association — seen only in a 2017 embassy event item; current status and contact unknown
+- [community_embassy] https://mdsu.se/ (Mälardalen Student Union) — not fetched

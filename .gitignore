@@ -12,3 +12,6 @@ playwright-report/
 supabase/.temp/
 supabase/.branches/
 tmp*/
+*.tmp.*
+.dbcheck*
+tmp-shots/
