@@ -1,0 +1,160 @@
+/* Checklist. Tokens only; .split, .panel and .event-rows come from portal.css. */
+.checklist {
+  align-items: start;
+}
+
+/* Mobile order follows the DOM: progress, tasks, events. Wide screens: tasks left, both panels right. */
+@media (min-width: 900px) {
+  .checklist {
+    grid-template-rows: auto 1fr;
+    row-gap: var(--space-5);
+  }
+
+  .checklist__main {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .checklist__summary {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .checklist__events {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
+.checklist__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.checklist__main .applies-note {
+  margin-top: var(--space-3);
+}
+
+.checklist-group {
+  background: var(--color-paper);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.checklist-group__head {
+  font-size: var(--text-h3);
+  line-height: var(--lh-h3);
+  max-width: none;
+}
+
+.checklist-group__head button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 3.5rem;
+  padding: var(--space-3) var(--space-4);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-card);
+  color: var(--color-primary);
+  font-weight: var(--weight-bold);
+  text-align: left;
+}
+
+.checklist-group__head button:hover {
+  background: var(--color-band);
+}
+
+.checklist-group__title {
+  flex: 1;
+  min-width: 0;
+}
+
+.checklist-group__count {
+  color: var(--color-ink-muted);
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+}
+
+/* No rotation animation: motion is limited to fades. */
+.checklist-group__head [aria-expanded='true'] .checklist-group__chevron {
+  transform: rotate(180deg);
+}
+
+.checklist-tasks {
+  list-style: none;
+  margin: 0;
+  padding: 0 var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.checklist-task {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: none;
+  padding-block: var(--space-4);
+}
+
+.checklist-task + .checklist-task {
+  border-top: 1px solid var(--color-border);
+}
+
+.checklist-task .checkbox__label {
+  font-weight: var(--weight-semibold);
+}
+
+/* Line up source and links under the task title (checkbox width + gap). */
+.checklist-task__meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-left: calc(1.5rem + var(--space-3));
+}
+
+.checklist-task__links {
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+}
+
+.checklist-task__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+}
+
+@media print {
+  .checklist-tasks[hidden] {
+    display: block !important;
+  }
+
+  .checklist__print,
+  .checklist__events,
+  .checklist-group__chevron,
+  .checklist-task__links,
+  .checklist-task .banner {
+    display: none !important;
+  }
+
+  .checklist-group {
+    break-inside: avoid;
+  }
+}
+
+.checklist-group .topic-chip {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+/* Keep the topic colour rule: the group border above would otherwise override .topic-accent. */
+.checklist-group.topic-accent {
+  border-left: 6px solid var(--topic);
+}
+
+.checklist__print.btn--text {
+  padding-inline: 0;
+}
