@@ -287,6 +287,9 @@ function SiteFooter() {
       </div>
       <div className="site-footer__bottom">
         <div className="container">
+          <p className="site-footer__notice">
+            <strong>{c.noticeStrong}</strong> {c.notice}
+          </p>
           <p>{t.footer.disclaimer}</p>
           <p>
             {c.copyright} · {t.footer.synthetic}

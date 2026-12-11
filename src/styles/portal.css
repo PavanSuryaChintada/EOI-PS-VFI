@@ -1448,3 +1448,7 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+
+.site-footer__notice strong {
+  color: var(--color-paper);
+}
