@@ -55,7 +55,8 @@ export const useSession = create<SessionState>()((set, get) => ({
     set({ profile, role: deriveRole(session, profile), loading: false })
   },
   signOut: async () => {
-    await supabase.auth.signOut()
+    // Local scope: clears this browser's session without a server call (which fails after account deletion).
+    await supabase.auth.signOut({ scope: 'local' })
     set({ session: null, user: null, profile: null, role: 'guest', loading: false })
   },
 }))

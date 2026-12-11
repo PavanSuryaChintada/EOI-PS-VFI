@@ -27,7 +27,7 @@ export const CATEGORY_IMAGES: Partial<Record<Enums<'event_category'>, Media>> = 
     src: '/images/welcome.webp',
     width: 960,
     height: 540,
-    alt: { en: 'Stora torget square in Västerås in winter', sv: 'Stora torget i Västerås på vintern', hi: 'सर्दियों में Västerås का Stora torget चौक' },
+    alt: { en: 'Stora torget in Sala, Västmanland, in winter', sv: 'Stora torget i Sala, Västmanland, på vintern', hi: 'सर्दियों में Sala (Västmanland) का Stora torget' },
     credit: 'ArildV / Wikimedia Commons, CC BY-SA 4.0',
     creditUrl: 'https://commons.wikimedia.org/wiki/File:Stora_torget_February_2025_02.jpg',
   },
@@ -100,3 +100,23 @@ export const CATEGORY_IMAGES: Partial<Record<Enums<'event_category'>, Media>> = 
 export function categoryImage(category: Enums<'event_category'>): Media | null {
   return CATEGORY_IMAGES[category] ?? null
 }
+
+/** Photos of Västerås for the home page and city sections. */
+export const PLACE_IMAGES = {
+  river: {
+    src: '/images/vasteras-river.webp',
+    width: 960,
+    height: 720,
+    alt: { en: 'The Svartån river and the city hall tower in central Västerås', sv: 'Svartån och stadshustornet i centrala Västerås', hi: 'मध्य Västerås में Svartån नदी और सिटी हॉल का टावर' },
+    credit: 'Barnos / Wikimedia Commons, CC BY-SA 4.0',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:V%C3%A4ster%C3%A5s_am_Svart%C3%A5n.jpg',
+  },
+  lake: {
+    src: '/images/vasteras-lake.webp',
+    width: 960,
+    height: 720,
+    alt: { en: 'A summer beach on Lake Mälaren in Västerås', sv: 'En sommarstrand vid Mälaren i Västerås', hi: 'Västerås में Mälaren झील के किनारे गर्मियों का तट' },
+    credit: 'Dependability / Wikimedia Commons, CC BY-SA 4.0',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:Bj%C3%B6rn%C3%B6badet_V%C3%A4ster%C3%A5s_2023.jpg',
+  },
+} satisfies Record<string, Media>

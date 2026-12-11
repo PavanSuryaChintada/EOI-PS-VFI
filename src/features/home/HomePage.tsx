@@ -11,6 +11,7 @@ import { HERO_IMAGE } from '../../shared/media'
 import { topic } from '../../shared/topics'
 import { useSession } from '../../state/session'
 import { useUi } from '../../state/ui'
+import { AccountDeletedNotice } from '../account/AccountDeletedNotice'
 import { strings } from './strings'
 
 // Verified on the SCB API on 11 Dec 2026 (ImmiCKM, 2025): Sweden 89 434; India-born 5 021; Västerås 1 246, India-born 104.
@@ -56,6 +57,7 @@ export default function HomePage() {
 
   return (
     <>
+      <AccountDeletedNotice />
       <section className="hero" aria-labelledby="home-title">
         <figure className="hero__media">
           <img src={HERO_IMAGE.src} width={HERO_IMAGE.width} height={HERO_IMAGE.height} alt={HERO_IMAGE.alt[lang]} fetchPriority="high" />

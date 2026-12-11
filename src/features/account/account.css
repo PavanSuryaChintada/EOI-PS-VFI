@@ -1,0 +1,80 @@
+/* Account page (src/features/account). Tokens only. */
+
+.account-sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.account-card {
+  scroll-margin-top: var(--space-5);
+}
+
+.account-card > * + * {
+  margin-top: var(--space-4);
+}
+
+/* Saved information rows */
+.account-saved {
+  list-style: none;
+  padding: 0;
+  border-top: var(--border);
+}
+
+.account-saved li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  padding-block: var(--space-3);
+  border-bottom: var(--border);
+  max-width: none;
+}
+
+.account-saved__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Your data: export block, then a separated danger zone */
+.account-block > * + *,
+.account-danger > * + * {
+  margin-top: var(--space-3);
+}
+
+.account-danger {
+  margin-top: var(--space-6);
+  padding: var(--space-4);
+  border: 1px solid var(--color-error);
+  border-left-width: 6px;
+  border-radius: var(--radius-control);
+  background: var(--color-paper);
+}
+
+.account-danger h3 {
+  color: var(--color-error);
+}
+
+.account-danger ul {
+  padding-left: var(--space-5);
+}
+
+.btn--danger.account-danger__confirm {
+  background: var(--color-error);
+  color: var(--color-on-primary);
+}
+
+.btn--danger.account-danger__confirm:hover {
+  background: var(--color-error);
+  color: var(--color-on-primary);
+  text-decoration: underline;
+}
+
+@media (min-width: 768px) {
+  .account-danger {
+    padding: var(--space-5);
+  }
+}

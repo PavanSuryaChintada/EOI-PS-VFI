@@ -1,0 +1,60 @@
+/* Static trust pages and the shared "On this page" box (also used by the account page). Tokens only. */
+
+.on-this-page ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.on-this-page a {
+  display: flex;
+  align-items: center;
+  min-height: var(--target-min);
+  font-weight: var(--weight-semibold);
+}
+
+.on-this-page__title {
+  font-size: var(--text-h3);
+  line-height: var(--lh-h3);
+}
+
+@media (min-width: 900px) {
+  .on-this-page {
+    position: sticky;
+    top: var(--space-5);
+  }
+}
+
+.prose {
+  min-width: 0;
+  max-width: var(--measure);
+}
+
+.prose section {
+  scroll-margin-top: var(--space-5);
+}
+
+.prose section + section {
+  margin-top: var(--space-7);
+}
+
+.prose section > * + * {
+  margin-top: var(--space-4);
+}
+
+.prose ul {
+  padding-left: var(--space-5);
+}
+
+.prose li + li {
+  margin-top: var(--space-2);
+}
+
+.not-found-links {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
