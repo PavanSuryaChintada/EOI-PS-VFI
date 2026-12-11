@@ -571,6 +571,10 @@ export const common = defineStrings({
 /** Portal chrome: notice bar, header search, footer (D-29). */
 export const chrome = defineStrings({
   en: {
+    pageErrorTitle: 'This page could not be shown',
+    pageErrorBody: 'Something went wrong while loading this page. Reload the page to try again. Your saved progress is not affected.',
+    pageErrorReload: 'Reload page',
+    pageErrorHome: 'Go to the home page',
     noticeStrong: 'Independent prototype.',
     notice: 'Built for the Embassy of India (Sweden) innovation challenge at Young InnoHack 2026. Not an official government website and not endorsed by any authority. All demo data is fictional.',
     tagline: 'Newcomer guide and community connect for Sweden',
@@ -589,6 +593,10 @@ export const chrome = defineStrings({
     copyright: '© 2026 Welcome Newbie · Prototype for Young InnoHack 2026',
   },
   sv: {
+    pageErrorTitle: 'Sidan kunde inte visas',
+    pageErrorBody: 'Något gick fel när sidan laddades. Ladda om sidan och försök igen. Det du har sparat påverkas inte.',
+    pageErrorReload: 'Ladda om sidan',
+    pageErrorHome: 'Gå till startsidan',
     noticeStrong: 'Fristående prototyp.',
     notice: 'Byggd för Indiens ambassads (Sverige) innovationsutmaning på Young InnoHack 2026. Inte en officiell myndighetswebbplats och inte godkänd av någon myndighet. All demodata är påhittad.',
     tagline: 'Vägledning för dig som är ny i Sverige',
@@ -607,6 +615,10 @@ export const chrome = defineStrings({
     copyright: '© 2026 Welcome Newbie · Prototyp för Young InnoHack 2026',
   },
   hi: {
+    pageErrorTitle: 'यह पेज नहीं दिखाया जा सका',
+    pageErrorBody: 'पेज लोड करते समय कुछ गड़बड़ हुई। दोबारा कोशिश करने के लिए पेज रीलोड करें। आपकी सेव की गई प्रगति पर कोई असर नहीं पड़ा है।',
+    pageErrorReload: 'पेज रीलोड करें',
+    pageErrorHome: 'होम पेज पर जाएँ',
     noticeStrong: 'स्वतंत्र प्रोटोटाइप।',
     notice: 'Young InnoHack 2026 में भारत के दूतावास (स्वीडन) की इनोवेशन चुनौती के लिए बनाया गया। यह कोई आधिकारिक सरकारी वेबसाइट नहीं है और किसी संस्था ने इसका समर्थन नहीं किया है। सारा डेमो डेटा काल्पनिक है।',
     tagline: 'स्वीडन में नए लोगों के लिए मार्गदर्शन और समुदाय',

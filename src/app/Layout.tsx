@@ -6,6 +6,7 @@ import { LANG_NAMES, chrome, common } from '../shared/strings'
 import { EmergencyLines, Loading } from '../shared/ui'
 import { useSession } from '../state/session'
 import { useUi } from '../state/ui'
+import { PageErrorBoundary } from './PageErrorBoundary'
 import { ReadingOptions } from './ReadingOptions'
 import { useUnreadCount } from './useUnreadCount'
 
@@ -93,9 +94,12 @@ export function Layout() {
       </header>
       <main id="main" className="site-main" tabIndex={-1} ref={mainRef}>
         <div className="container">
-          <Suspense fallback={<Loading />}>
-            <Outlet />
-          </Suspense>
+          {/* Keyed by path so moving to another page clears a previous failure. */}
+          <PageErrorBoundary key={pathname} title={c.pageErrorTitle} body={c.pageErrorBody} reload={c.pageErrorReload} home={c.pageErrorHome}>
+            <Suspense fallback={<Loading />}>
+              <Outlet />
+            </Suspense>
+          </PageErrorBoundary>
         </div>
       </main>
       <SiteFooter />
