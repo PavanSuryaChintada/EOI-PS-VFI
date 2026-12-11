@@ -2,14 +2,14 @@
 
 ## Now
 
-- **Updated:** Fri 11 Dec 2026, 09:55 CET
-- **Current phase:** Phases 1–4 being built in parallel (foundation done)
-- **Overall:** about 40%
-- **Next deadlines:** NABC draft and technical validation today, 11 Dec, before 18:00 CET. Updated NABC, prototype, deck, limitations and pilot path on 12 Dec, 13:30–14:00 CET. Pitch slot on 12 Dec, 14:34 CET (3 minutes, demo included).
+- **Updated:** Fri 11 Dec 2026, 14:35 IST (10:05 CET)
+- **Current phase:** Phases 1–3 being built in parallel on the new design system
+- **Overall:** about 50%
+- **Deadlines:** NABC draft due 18:00 CET = 22:30 IST today. Pitch slot 12 Dec 14:34 CET = 19:04 IST.
 
-Done: env, rules, build contract (v1.1), four migrations applied to the hosted database (every table has RLS; privileged actions are SQL functions), generated DB types, auth configured for the demo, 7 demo accounts, demo scenario seed (past, live, upcoming, full, pending and draft events; groups; a reported post), live API smoke test of the security model (guest read-only, owner-only rows, role escalation blocked, capacity enforced, mutual-consent networking), 48 verified sources (41 live), NABC draft (.md + .docx, 2 pages), pitch script and deck outline, decisions/architecture/data-minimisation docs, agent role definitions. Committed in 4 commits.
+Done since last update: owner-requested redesign (D-29) — embassy-portal visual system (royal navy + saffron, institutional header with language / reading options / emergency / search, navy navigation band, title bands, multi-column footer), new Home page (photo hero of Västerås, emergency strip, latest-news strip from real data, audience split, 11 topic tiles, welcome events, how it works, SCB 2025 statistics verified on the SCB API, trust band), new Sign-in and Sign-up layout; 10 licensed Wikimedia Commons photos with credits; content seed loaded (11 areas, 41 sources, 31 items, 29 tasks); work moved to branch `feat/prototype`.
 
-Running now (parallel agents): app shell finishing; newcomer pages; events + groups + notifications; organiser console; admin + super admin consoles; account + privacy + static pages; trilingual content seed; database test suite (RLS matrix + TC tests + concurrency); performance (query plans).
+Running now: newcomer pages (onboarding, checklist, information), events (discovery, detail, register, reminders, my events, feedback, live page, certificate, groups, notifications), database test suite, organiser console, admin + super admin consoles. Next: account + privacy pages, then QA (Playwright + axe) as the gate, fresh-eyes review, NABC status fill-in.
 
 ## Phases
 
