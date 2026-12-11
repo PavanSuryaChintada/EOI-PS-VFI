@@ -1,0 +1,132 @@
+/* Design tokens. Authority: docs/eoi-pack/05_UI_UX_DIRECTION.md §2, extended by D-29 (embassy-portal visual system).
+   Do not add colours here without a decision log entry. */
+:root {
+  /* Colour */
+  --color-ink: #1f2328;
+  /* Secondary text (help, meta). Not in 05 §2; added for hint text, 7.6:1 on paper. */
+  --color-ink-muted: #4b5563;
+  --color-paper: #ffffff;
+  --color-surface: #f5f7fa;
+  /* Page title bands and quiet panels (D-29). 13.9:1 with ink. */
+  --color-band: #eef3fb;
+  /* Warm band, echoing Indian public-sector sites (D-29). */
+  --color-band-warm: #fdf6ec;
+  --color-navy-deep: #071c42;
+  --color-nav-active: #16408a;
+  /* Hero shapes only, never for meaning (D-29). Sky + saffron; Swedish yellow kept as --color-sweden for small marks. */
+  --color-sweden: #fecb00;
+  --color-shape-blue: #1f5fbf;
+  --color-shape-sand: #cfe0f7;
+  --color-shape-saffron: #f08a24;
+  --color-on-navy-muted: #d3dcef;
+  --color-border: #d9dee5;
+  /* Form-control borders need 3:1 against paper (WCAG 1.4.11); --color-border is for dividers only. */
+  --color-control-border: #4b5563;
+  --color-primary: #0b2e6b;
+  --color-primary-hover: #082352;
+  --color-on-primary: #ffffff;
+  --color-link: #1747a6;
+  --color-link-hover: #0b2e6b;
+  --color-focus: #1747a6;
+  --color-accent: #f08a24;
+  /* Accent button on navy: navy text on saffron, 6.4:1. Palette: Indian embassy royal navy + saffron (D-29). */
+  --color-accent-strong: #f7a541;
+  --color-success: #1e6b3a;
+  --color-success-bg: #e8f3ec;
+  --color-warning: #7a4b00;
+  --color-warning-bg: #fff4db;
+  --color-error: #a11d1d;
+  --color-error-bg: #fbe9e9;
+
+  /* Typography */
+  --font-body: 'Source Sans 3', 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --text-h1: 2rem; /* 32/40 mobile, 40/48 desktop */
+  --lh-h1: 1.2;
+  --text-h2: 1.5rem; /* 24/32 mobile, 28/36 desktop */
+  --lh-h2: 1.3;
+  --text-h3: 1.1875rem; /* 19/28 */
+  --lh-h3: 1.474;
+  --text-body: 1.0625rem; /* 17/26 */
+  --lh-body: 1.55;
+  --text-small: 0.875rem; /* 14/22 */
+  --lh-small: 1.572;
+  --measure: 70ch;
+
+  /* Spacing: 4px base */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  /* Layout */
+  --content-width: 1200px;
+  --gutter: var(--space-4);
+  --target-min: 2.75rem; /* 44px */
+  --radius-control: 6px;
+  --radius-card: 8px;
+  --border: 1px solid var(--color-border);
+
+  /* Focus: 3px ring with 2px white offset */
+  --focus-ring: 0 0 0 2px var(--color-paper), 0 0 0 5px var(--color-focus);
+
+  /* Motion: 150ms fades only */
+  --motion-fade: 150ms ease-out;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: var(--space-5);
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --text-h1: 2.5rem;
+    --text-h2: 1.75rem;
+  }
+}
+
+/* Reading options (set on <html> by src/state/ui.ts) */
+html[data-line-spacing='1'] {
+  --lh-body: 1.9;
+  --lh-small: 1.8;
+  --lh-h3: 1.6;
+  --lh-h2: 1.5;
+  --lh-h1: 1.4;
+}
+
+html[lang='hi'] {
+  /* Devanagari needs room above and below the headline */
+  --lh-body: 1.7;
+}
+
+html[lang='hi'][data-line-spacing='1'] {
+  --lh-body: 2;
+}
+
+html[data-contrast='high'] {
+  --color-ink: #000000;
+  --color-ink-muted: #1f2328;
+  --color-surface: #ffffff;
+  --color-border: #1f2328;
+  --color-control-border: #000000;
+  --color-link: #142038;
+}
+
+html[data-motion='reduce'] {
+  --motion-fade: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fade: 0s;
+  }
+}

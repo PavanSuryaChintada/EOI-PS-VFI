@@ -121,3 +121,12 @@ Prohibited anywhere (schema, forms, seed, logs, screenshots): personnummer, pass
 - Privacy tightening (migration `20261211080300_review_fixes.sql`): profiles are readable only by their owner (also not by administrators); administrators read aggregates, not other users' feedback, registrations or memberships. `organisers.owner_id` is nullable (account deletion keeps the organisation). Changing an approved organiser's name, kind or website sends it back to `pending`.
 - Visual check helper: `node scripts/shot.mjs --url <url> --out tmp-shots/<file>.png [--width 375|1280] [--as <demo email>] [--lang en|sv|hi]`.
 - Demo reset: `node scripts/seed.mjs` (accounts + `supabase/seed/*.sql`).
+
+## 9. Portal design system v2 (D-29, 11 Dec 2026, owner request) — supersedes the visual parts of §5
+The owner asked for an embassy-portal look (references: Embassy of India Stockholm, Embassy of Sweden New Delhi, informationsverige.se, sih.gov.in). Tokens: royal navy `--color-primary` #0B2E6B, saffron `--color-accent` #F08A24 (decorative rules and active markers only), light blue `--color-band`, warm cream `--color-band-warm`. Headings are bold navy. Lead owns `src/app/*`, `src/styles/*`, `src/shared/*`, HomePage and the auth pages.
+- Page structure: render `<Breadcrumbs/>` then `<PageHeader/>` as the FIRST top-level children of a page. They form one full-width title band. Never wrap them in another element.
+- Layout helpers (CSS classes in `src/styles/portal.css`): `.split` (content 3fr + aside 2fr; `.split--even`, `.split--aside-left`), `.panel` (aside box on band colour), `.warm-band` (full-width cream section), `.tile-grid` + `<LinkTile/>`, `.event-rows` / `.event-row` + `<DateBlock iso/>`, `.card` + `.card--accent` (navy top rule) + `.card--link` (whole card clickable through its main link), `<SectionHead title link/>`, `.steps` (numbered circles), `.benefit-list`, `.privacy-note`, `.news-strip`.
+- Buttons: `primary` (one per screen), `secondary`, `text`, `danger` (destructive), `accent`/`inverse` only on navy bands.
+- Images: `categoryImage(category)` from `src/shared/media.ts` returns `{ src, width, height, alt, credit, creditUrl }` or null. Use on event cards (lazy-loaded, fixed aspect ratio 16:9, `object-fit: cover`) and the event detail page (with a small visible credit line linking to `creditUrl`). Alt text via `alt[lang]`.
+- Header search sends people to `/info?q=<query>`; the information index must read `q` and show matching items.
+- Feature CSS uses tokens (`var(--…)`) only, never raw hex.
