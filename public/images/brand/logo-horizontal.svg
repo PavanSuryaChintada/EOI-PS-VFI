@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200" role="img" aria-labelledby="t">
+  <title id="t">Welcome Newbie</title>
+  <g transform="translate(16,16) scale(0.3125)">
+    <path d="M112 432 V240 A144 144 0 0 1 400 240 V432 Z" fill="#1B2A4A"/>
+    <path d="M176 432 V264 A80 80 0 0 1 336 264 V432 Z" fill="#FFFFFF"/>
+    <circle cx="256" cy="140" r="18" fill="#D98E04"/>
+    <rect x="80" y="432" width="352" height="14" rx="7" fill="#1B2A4A"/>
+  </g>
+  <text x="200" y="104" font-family="Source Sans 3, Segoe UI, Arial, sans-serif" font-size="50" font-weight="600" fill="#1B2A4A">Welcome Newbie</text>
+  <text x="200" y="146" font-family="Source Sans 3, Segoe UI, Arial, sans-serif" font-size="24" font-weight="400" fill="#4A5568">Settle in Sweden. Find help. Meet people.</text>
+</svg>

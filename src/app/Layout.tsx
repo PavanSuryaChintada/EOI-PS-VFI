@@ -3,7 +3,7 @@ import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-do
 import { BookOpen, Phone, Search } from 'lucide-react'
 import { fmt, LANGS, useStrings } from '../shared/i18n'
 import { LANG_NAMES, chrome, common } from '../shared/strings'
-import { EmergencyLines, Loading } from '../shared/ui'
+import { BrandMark, EmergencyLines, Loading } from '../shared/ui'
 import { useSession } from '../state/session'
 import { useUi } from '../state/ui'
 import { PageErrorBoundary } from './PageErrorBoundary'
@@ -112,9 +112,7 @@ function Brand() {
   const c = useStrings(chrome)
   return (
     <Link to="/" className="brand">
-      <span className="brand__mark" aria-hidden>
-        WN
-      </span>
+      <BrandMark />
       <span className="brand__text">
         <span className="brand__name">{t.siteName}</span>
         <span className="brand__tagline">{c.tagline}</span>

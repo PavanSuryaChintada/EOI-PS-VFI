@@ -11,26 +11,26 @@
   --color-band: #eef3fb;
   /* Warm band, echoing Indian public-sector sites (D-29). */
   --color-band-warm: #fdf6ec;
-  --color-navy-deep: #071c42;
-  --color-nav-active: #16408a;
+  --color-navy-deep: #121c31;
+  --color-nav-active: #2c3e66;
   /* Hero shapes only, never for meaning (D-29). Sky + saffron; Swedish yellow kept as --color-sweden for small marks. */
   --color-sweden: #fecb00;
-  --color-shape-blue: #1f5fbf;
+  --color-shape-blue: #2f5d9e;
   --color-shape-sand: #cfe0f7;
-  --color-shape-saffron: #f08a24;
+  --color-shape-saffron: #d98e04;
   --color-on-navy-muted: #d3dcef;
   --color-border: #d9dee5;
   /* Form-control borders need 3:1 against paper (WCAG 1.4.11); --color-border is for dividers only. */
   --color-control-border: #4b5563;
-  --color-primary: #0b2e6b;
-  --color-primary-hover: #082352;
+  --color-primary: #1b2a4a;
+  --color-primary-hover: #142038;
   --color-on-primary: #ffffff;
-  --color-link: #1747a6;
-  --color-link-hover: #0b2e6b;
-  --color-focus: #1747a6;
-  --color-accent: #f08a24;
-  /* Accent button on navy: navy text on saffron, 6.4:1. Palette: Indian embassy royal navy + saffron (D-29). */
-  --color-accent-strong: #f7a541;
+  --color-link: #1f5a99;
+  --color-link-hover: #1b2a4a;
+  --color-focus: #1f5a99;
+  --color-accent: #d98e04;
+  /* Accent button on navy: navy text on light amber, 7.6:1. Palette: owner brand kit, navy #1B2A4A + amber #D98E04 (D-35). */
+  --color-accent-strong: #f2b233;
   --color-success: #1e6b3a;
   --color-success-bg: #e8f3ec;
   --color-warning: #7a4b00;
