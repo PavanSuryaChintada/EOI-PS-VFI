@@ -79,6 +79,27 @@
 
   /* Motion: 150ms fades only */
   --motion-fade: 150ms ease-out;
+  
+  /* Modern Design Tokens - Gradients */
+  --gradient-primary: linear-gradient(135deg, #1b2a4a 0%, #2c3e66 100%);
+  --gradient-accent: linear-gradient(135deg, #d98e04 0%, #f2b233 100%);
+  --gradient-hero: linear-gradient(135deg, #1b2a4a 0%, #1f5a99 50%, #2f5d9e 100%);
+  --gradient-warm: linear-gradient(135deg, #fdf6ec 0%, #fff4db 100%);
+  --gradient-surface: linear-gradient(180deg, #ffffff 0%, #f5f7fa 100%);
+  
+  /* Modern Design Tokens - Shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --shadow-glow: 0 0 20px rgb(27 42 74 / 0.15);
+  --shadow-glow-accent: 0 0 20px rgb(217 142 4 / 0.2);
+  
+  /* Modern Design Tokens - Border Radius */
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
 }
 
 @media (min-width: 768px) {
