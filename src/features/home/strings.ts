@@ -2,6 +2,7 @@ import { defineStrings } from '../../shared/i18n'
 
 export const strings = defineStrings({
   en: {
+    stepOf: 'Stage {n}',
     journeyTitle: 'Your first months in Sweden',
     journeyLede: 'What most newcomers deal with, in the order it usually happens. Your own checklist adapts this to your situation.',
     j1: 'Before you arrive', j1Text: 'Permits, a place to live and your university or employer start.',
@@ -87,6 +88,7 @@ export const strings = defineStrings({
     trustLink: 'How we choose and check sources',
   },
   sv: {
+    stepOf: 'Steg {n}',
     journeyTitle: 'Dina första månader i Sverige',
     journeyLede: 'Det de flesta nyanlända behöver ordna, i den ordning det brukar ske. Din checklista anpassar det efter din situation.',
     j1: 'Innan du kommer', j1Text: 'Tillstånd, en bostad och starten på studier eller jobb.',
@@ -172,6 +174,7 @@ export const strings = defineStrings({
     trustLink: 'Så väljer och kontrollerar vi källor',
   },
   hi: {
+    stepOf: 'चरण {n}',
     journeyTitle: 'स्वीडन में आपके पहले महीने',
     journeyLede: 'ज़्यादातर नए लोग इन कामों से गुज़रते हैं, आम तौर पर इसी क्रम में। आपकी चेकलिस्ट इसे आपकी स्थिति के हिसाब से बनाती है।',
     j1: 'आने से पहले', j1Text: 'परमिट, रहने की जगह और पढ़ाई या नौकरी की शुरुआत।',
