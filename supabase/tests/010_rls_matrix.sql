@@ -46,6 +46,8 @@ insert into public.community_posts (id, community_id, author_id, body)
   values (pg_temp.new_fx('cp1'), pg_temp.fx('c1'), pg_temp.fx('ua'), 'zz');
 insert into public.reports (id, reporter_id, target_type, target_id, reason)
   values (pg_temp.new_fx('rep1'), pg_temp.fx('ua'), 'community_post', pg_temp.fx('cp1'), 'zz');
+insert into public.role_invitations (id, email, role, invited_by)
+  values (pg_temp.new_fx('inv1'), 'zz-test-invitee@example.com', 'organiser', pg_temp.fx('sup'));
 
 create temp table matrix (tbl text, op text, sql text, expect text);
 grant select on matrix to public;
@@ -179,6 +181,12 @@ insert into matrix values
   ('reports', 'insert', $$insert into public.reports (target_type, target_id, reason) values ('community_post', {cp1}, 'x')$$, 'NYYYYY'),
   ('reports', 'update', $$update public.reports set reason = reason where id = {rep1}$$, 'NNNNNN'),
   ('reports', 'delete', $$delete from public.reports where id = {rep1}$$, 'NNNNNN'),
+
+  -- Invitations are written only through invite_role / revoke_invitation / accept_invitation.
+  ('role_invitations', 'select', $$select 1 from public.role_invitations where id = {inv1}$$, 'NNNNYY'),
+  ('role_invitations', 'insert', $$insert into public.role_invitations (email, role) values ('zz-test-2@example.com', 'organiser')$$, 'NNNNNN'),
+  ('role_invitations', 'update', $$update public.role_invitations set note = note where id = {inv1}$$, 'NNNNNN'),
+  ('role_invitations', 'delete', $$delete from public.role_invitations where id = {inv1}$$, 'NNNNNN'),
 
   ('saved_items', 'select', $$select 1 from public.saved_items where user_id = {ua} and info_item_id = {i1}$$, 'NYNNNN'),
   ('saved_items', 'insert', $$insert into public.saved_items (user_id, info_item_id) values ({ua}, {i2})$$, 'NYNNNN'),
