@@ -161,7 +161,7 @@ test('TC-06: combined filters return only matching events', async ({ page }) => 
   await page.goto('/events')
   await settle(page)
   await page.getByLabel('City').selectOption({ label: 'Västerås' })
-  await page.getByLabel('Language').selectOption({ label: 'Hindi' })
+  await page.getByLabel('Event language').selectOption({ label: 'Hindi' })
   await page.getByLabel('Format').selectOption({ label: 'On site' })
   await page.getByLabel('Step-free access only').check()
   await page.getByLabel('From date').fill(stockholmDate(5))

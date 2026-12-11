@@ -22,7 +22,7 @@ test('TC-10/11: organiser submits → pending and hidden → admin approves → 
   await org.getByLabel('Title', { exact: true }).fill(title)
   await org.getByLabel('Summary', { exact: true }).fill('An automated acceptance-test event.')
   await org.getByLabel('Category').selectOption({ label: 'Culture' })
-  await org.getByRole('radio', { name: /^On site/ }).check()
+  await org.getByRole('radio', { name: 'On site', exact: true }).check()
   await org.getByLabel('Municipality').selectOption({ label: 'Västerås' })
   await org.getByLabel('Venue', { exact: true }).fill('Test hall (demo venue)')
   await org.getByLabel('Start date').fill(stockholmDate(30))
@@ -84,7 +84,7 @@ test('Super admin changes applicant@example.com to Organiser and back to Member'
   await sup.goto('/super')
   await settle(sup)
   await sup.getByLabel('Search by email or name').fill(DEMO.applicant)
-  await sup.getByRole('button', { name: 'Search', exact: true }).click()
+  await sup.getByRole('main').getByRole('button', { name: 'Search', exact: true }).click()
   await settle(sup)
   for (const role of ['Organiser', 'Member']) {
     await sup.getByLabel(`New role for ${DEMO.applicant}`).selectOption({ label: role })
@@ -156,7 +156,7 @@ test('Invitation: super admin invites an organiser by email; wrong account is re
   await expect(invitee.getByText('Done. Your role is now Organiser.')).toBeVisible()
   await invitee.reload()
   await settle(invitee)
-  await expect(invitee.getByRole('navigation').getByRole('link', { name: 'Organiser', exact: true })).toBeVisible()
+  await expect(invitee.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Organiser', exact: true })).toBeVisible()
   await checkA11y(invitee)
 })
 

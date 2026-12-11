@@ -2380,3 +2380,25 @@ html[data-motion='reduce'] .card--link:hover {
   outline-offset: 2px;
   box-shadow: none;
 }
+
+/* Text inside the navy title band stays light (axe colour-contrast) */
+.page-header .btn-row,
+.page-header .btn-row > span,
+.page-header .text-muted,
+.page-header .text-small,
+.page-header .meta-line,
+.page-header .stat__tag {
+  color: var(--color-on-navy-muted);
+}
+
+.page-header .period-switch button {
+  color: var(--color-paper);
+  border-color: var(--color-on-navy-muted);
+  background: transparent;
+}
+
+.page-header .period-switch button[aria-pressed='true'] {
+  background: var(--color-accent-strong);
+  border-color: var(--color-accent-strong);
+  color: var(--color-primary);
+}

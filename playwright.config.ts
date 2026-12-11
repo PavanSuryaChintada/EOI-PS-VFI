@@ -10,12 +10,12 @@ export default defineConfig({
   reporter: 'list',
   globalSetup: './e2e/global-setup.ts',
   use: {
-    baseURL: 'http://127.0.0.1:5173',
+    baseURL: process.env.E2E_BASE_URL ?? 'http://127.0.0.1:5173',
     trace: 'on-first-retry',
   },
   webServer: {
     command: 'npx vite --host 127.0.0.1 --port 5173 --strictPort',
-    url: 'http://127.0.0.1:5173',
+    url: process.env.E2E_BASE_URL ?? 'http://127.0.0.1:5173',
     reuseExistingServer: !process.env.CI,
   },
   projects: widths.map((width) => ({
