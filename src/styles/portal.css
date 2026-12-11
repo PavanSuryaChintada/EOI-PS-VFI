@@ -1251,3 +1251,39 @@
   font-size: 1.125rem;
   font-weight: var(--weight-semibold);
 }
+
+/* ================= Topic colours (D-31): one colour per information area ================= */
+.tile {
+  --topic: var(--color-primary);
+  border-top: 4px solid var(--topic);
+}
+
+.tile:hover {
+  border-color: var(--topic);
+  background: color-mix(in srgb, var(--topic) 5%, var(--color-paper));
+}
+
+.tile__icon,
+.topic-chip {
+  background: var(--topic, var(--color-primary));
+  color: var(--color-paper);
+}
+
+.topic-chip {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-control);
+}
+
+.tile__meta {
+  font-weight: var(--weight-semibold);
+  color: var(--topic);
+}
+
+/* Any block can carry a topic accent with style={topicStyle(id)} + this class. */
+.topic-accent {
+  border-left: 6px solid var(--topic, var(--color-primary));
+}

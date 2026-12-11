@@ -2,6 +2,7 @@ import { defineStrings } from '../../shared/i18n'
 
 export const strings = defineStrings({
   en: {
+    guides: '{count} guides',
     photoCredit: 'Photo: {credit}',
     numbersTitle: 'Newcomers in numbers',
     numbersLede: 'Official statistics for 2025 from Statistics Sweden (SCB).',
@@ -57,6 +58,7 @@ export const strings = defineStrings({
     trustLink: 'How we choose and check sources',
   },
   sv: {
+    guides: '{count} guider',
     photoCredit: 'Foto: {credit}',
     numbersTitle: 'Nyanlända i siffror',
     numbersLede: 'Officiell statistik för 2025 från Statistiska centralbyrån (SCB).',
@@ -112,6 +114,7 @@ export const strings = defineStrings({
     trustLink: 'Så väljer och kontrollerar vi källor',
   },
   hi: {
+    guides: '{count} गाइड',
     photoCredit: 'फ़ोटो: {credit}',
     numbersTitle: 'आँकड़ों में नए लोग',
     numbersLede: 'स्वीडन के सांख्यिकी विभाग (SCB) के 2025 के आधिकारिक आँकड़े।',

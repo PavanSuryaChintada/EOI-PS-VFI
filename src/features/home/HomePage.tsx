@@ -1,9 +1,6 @@
-import { useEffect, type ReactNode } from 'react'
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import {
-  ArrowRight, BadgeCheck, Briefcase, CalendarDays, Clock, GraduationCap, Handshake, HeartPulse, House, IdCard,
-  Landmark, Languages, LockKeyhole, MapPin, Monitor, Phone, Plane, School, ShieldCheck, Stethoscope, Users,
-} from 'lucide-react'
+import { ArrowRight, BadgeCheck, CalendarDays, Clock, LockKeyhole, MapPin, Monitor, Phone, ShieldCheck, Stethoscope } from 'lucide-react'
 import { fmt, useLoc, useStrings } from '../../shared/i18n'
 import { formatDate, formatDateTime, formatTime } from '../../shared/format'
 import { common } from '../../shared/strings'
@@ -11,6 +8,7 @@ import { supabase, unwrap } from '../../shared/supabase'
 import { useQuery } from '../../shared/useQuery'
 import { DateBlock, LinkButton, LinkTile, SectionHead } from '../../shared/ui'
 import { HERO_IMAGE } from '../../shared/media'
+import { topic } from '../../shared/topics'
 import { useSession } from '../../state/session'
 import { useUi } from '../../state/ui'
 import { strings } from './strings'
@@ -18,24 +16,12 @@ import { strings } from './strings'
 // Verified on the SCB API on 11 Dec 2026 (ImmiCKM, 2025): Sweden 89 434; India-born 5 021; Västerås 1 246, India-born 104.
 const SCB_TABLE = 'https://www.statistikdatabasen.scb.se/pxweb/en/ssd/START__BE__BE0101__BE0101J/ImmiCKM/'
 
-const AREA_ICONS: Record<string, ReactNode> = {
-  before_arrival: <Plane size={24} />,
-  population_registration: <IdCard size={24} />,
-  housing: <House size={24} />,
-  banking: <Landmark size={24} />,
-  healthcare: <HeartPulse size={24} />,
-  children_school: <School size={24} />,
-  higher_education: <GraduationCap size={24} />,
-  jobs: <Briefcase size={24} />,
-  language: <Languages size={24} />,
-  family_services: <Users size={24} />,
-  community_embassy: <Handshake size={24} />,
-}
 
 async function loadHome() {
   const now = new Date().toISOString()
-  const [areas, events, checked] = await Promise.all([
+  const [areas, items, events, checked] = await Promise.all([
     supabase.from('info_areas').select('id, title, summary').order('sort').then(unwrap),
+    supabase.from('info_items').select('area_id').eq('published', true).then(unwrap),
     supabase
       .from('events')
       .select('id, title, starts_at, format, venue, municipality_id, municipalities(name)')
@@ -47,7 +33,9 @@ async function loadHome() {
       .then(unwrap),
     supabase.from('info_sources').select('last_checked').order('last_checked', { ascending: false }).limit(1).then(unwrap),
   ])
-  return { areas, events, lastChecked: checked[0]?.last_checked ?? null }
+  const guides: Record<string, number> = {}
+  for (const i of items) guides[i.area_id] = (guides[i.area_id] ?? 0) + 1
+  return { areas, guides, events, lastChecked: checked[0]?.last_checked ?? null }
 }
 
 export default function HomePage() {
@@ -162,7 +150,14 @@ export default function HomePage() {
         <ul className="tile-grid">
           {(data?.areas ?? []).map((a) => (
             <li key={a.id}>
-              <LinkTile to={`/info/${a.id}`} icon={AREA_ICONS[a.id] ?? <Landmark size={24} />} title={loc(a.title)} description={loc(a.summary)} />
+              <LinkTile
+                to={`/info/${a.id}`}
+                areaId={a.id}
+                icon={<AreaIcon id={a.id} />}
+                title={loc(a.title)}
+                description={loc(a.summary)}
+                meta={fmt(t.guides, { count: data?.guides[a.id] ?? 0 })}
+              />
             </li>
           ))}
         </ul>
@@ -289,4 +284,9 @@ function AudienceCard({ to, title, text, tone }: { to: string; title: string; te
       </div>
     </li>
   )
+}
+
+function AreaIcon({ id }: { id: string }) {
+  const { Icon } = topic(id)
+  return <Icon size={24} />
 }

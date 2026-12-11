@@ -3,13 +3,29 @@ import { Link } from 'react-router-dom'
 import { TIME_ZONE } from '../format'
 import type { Lang } from '../i18n'
 import { useUi } from '../../state/ui'
+import { topicStyle } from '../topics'
 
 const LOCALE: Record<Lang, string> = { en: 'en-GB', sv: 'sv-SE', hi: 'hi-IN' }
 
 /** A topic or service tile: icon, linked title (whole tile clickable), one-line description. */
-export function LinkTile({ to, icon, title, description, meta }: { to: string; icon: ReactNode; title: string; description?: string; meta?: ReactNode }) {
+export function LinkTile({
+  to,
+  icon,
+  title,
+  description,
+  meta,
+  areaId,
+}: {
+  to: string
+  icon: ReactNode
+  title: string
+  description?: string
+  meta?: ReactNode
+  /** Information area id: colours the tile with that topic's colour. */
+  areaId?: string
+}) {
   return (
-    <div className="tile">
+    <div className="tile" style={areaId ? topicStyle(areaId) : undefined}>
       <span className="tile__icon" aria-hidden>
         {icon}
       </span>
