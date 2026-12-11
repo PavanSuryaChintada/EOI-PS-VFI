@@ -7,7 +7,7 @@ import { fmt, useLoc, useStrings } from '../../shared/i18n'
 import { common } from '../../shared/strings'
 import { supabase, unwrap } from '../../shared/supabase'
 import { useQuery } from '../../shared/useQuery'
-import { Badge, Button, Card, Checkbox, DataTable, EmptyState, ErrorState, LinkButton, Loading, Section, SelectField, TextField } from '../../shared/ui'
+import { Badge, Button, Card, Checkbox, DataTable, EmptyState, ErrorState, LinkButton, Loading, Pagination, Section, SelectField, TextField } from '../../shared/ui'
 import { useUi } from '../../state/ui'
 import { AdminTop } from './ConsoleTop'
 import { strings } from './strings'
@@ -95,15 +95,33 @@ export default function AdminInfoPage() {
   const { data, error, loading, reload } = useQuery(loadInfoBase, [])
   const { run, show, busy, banner } = useAction()
   const [editing, setEditing] = useState<Source | 'new' | null>(null)
+  const [itemsPage, setItemsPage] = useState(1)
+  const [sourcesPage, setSourcesPage] = useState(1)
+  const pageSize = 20
 
   const staleDays = data?.staleDays ?? STALE_AFTER_DAYS
   const stale = (date: string | null) => date !== null && isStale(date, staleDays)
   const areaSort = new Map((data?.areas ?? []).map((a) => [a.id, a]))
-  const items = (data?.items ?? [])
+  const allItems = (data?.items ?? [])
     .map((i) => ({ ...i, oldest: oldestDate(i.info_item_sources.flatMap((l) => (l.info_sources ? [l.info_sources.last_checked] : []))) }))
     .filter((i) => !onlyStale || stale(i.oldest))
     .sort((a, b) => (areaSort.get(a.area_id)?.sort ?? 0) - (areaSort.get(b.area_id)?.sort ?? 0) || a.sort - b.sort)
-  const sources = (data?.sources ?? []).filter((s) => !onlyStale || stale(s.last_checked))
+  const allSources = (data?.sources ?? []).filter((s) => !onlyStale || stale(s.last_checked))
+  
+  const itemsTotalPages = Math.ceil(allItems.length / pageSize)
+  const itemsShown = allItems.slice((itemsPage - 1) * pageSize, itemsPage * pageSize)
+  const sourcesTotalPages = Math.ceil(allSources.length / pageSize)
+  const sourcesShown = allSources.slice((sourcesPage - 1) * pageSize, sourcesPage * pageSize)
+
+  const handleItemsPageChange = (page: number) => {
+    setItemsPage(page)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const handleSourcesPageChange = (page: number) => {
+    setSourcesPage(page)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
 
   const markChecked = async (s: Source) => {
     await run(() => markSourceChecked(s.id), fmt(t.markedChecked, { title: s.title }))
@@ -138,21 +156,32 @@ export default function AdminInfoPage() {
             onChange={(e) => setParams(e.target.checked ? { stale: '1' } : {}, { replace: true })}
           />
           <Section title={t.itemsHeading}>
-            {items.length === 0 ? (
+            {allItems.length === 0 ? (
               <EmptyState title={onlyStale ? t.staleEmpty : t.itemsEmpty} />
             ) : (
-              <DataTable
-                caption={fmt(t.itemsCaption, { count: items.length })}
-                rows={items}
-                rowKey={(i) => i.id}
-                columns={[
-                  { header: t.col.title, rowHeader: true, cell: (i) => <Link to={`/admin/info/${i.id}`}>{loc(i.title)}</Link> },
-                  { header: t.col.area, cell: (i) => loc(areaSort.get(i.area_id)?.title) },
-                  { header: t.col.kind, cell: (i) => <Badge kind={i.kind} /> },
-                  { header: t.col.published, cell: (i) => (i.published ? t.publishedYes : <Badge kind="neutral">{t.publishedNo}</Badge>) },
-                  { header: t.col.checked, cell: (i) => checkedCell(i.oldest, t.noSources) },
-                ]}
-              />
+              <>
+                <DataTable
+                  caption={fmt(t.itemsCaption, { count: allItems.length })}
+                  rows={itemsShown}
+                  rowKey={(i) => i.id}
+                  columns={[
+                    { header: t.col.title, rowHeader: true, cell: (i) => <Link to={`/admin/info/${i.id}`}>{loc(i.title)}</Link> },
+                    { header: t.col.area, cell: (i) => loc(areaSort.get(i.area_id)?.title) },
+                    { header: t.col.kind, cell: (i) => <Badge kind={i.kind} /> },
+                    { header: t.col.published, cell: (i) => (i.published ? t.publishedYes : <Badge kind="neutral">{t.publishedNo}</Badge>) },
+                    { header: t.col.checked, cell: (i) => checkedCell(i.oldest, t.noSources) },
+                  ]}
+                />
+                {itemsTotalPages > 1 && (
+                  <Pagination
+                    currentPage={itemsPage}
+                    totalPages={itemsTotalPages}
+                    onPageChange={handleItemsPageChange}
+                    pageSize={pageSize}
+                    totalItems={allItems.length}
+                  />
+                )}
+              </>
             )}
           </Section>
           <Section title={t.sourcesHeading}>
@@ -173,33 +202,44 @@ export default function AdminInfoPage() {
                 <Button onClick={() => setEditing('new')}>{t.addSource}</Button>
               </div>
             )}
-            {sources.length === 0 ? (
+            {allSources.length === 0 ? (
               <EmptyState title={onlyStale ? t.staleEmpty : t.sourcesEmpty} />
             ) : (
-              <DataTable
-                caption={fmt(t.sourcesCaption, { count: sources.length })}
-                rows={sources}
-                rowKey={(s) => s.id}
-                columns={[
-                  { header: t.col.title, rowHeader: true, cell: (s) => <a href={s.url}>{s.title}</a> },
-                  { header: t.col.publisher, cell: (s) => s.publisher },
-                  { header: t.col.kind, cell: (s) => <Badge kind={s.kind} /> },
-                  { header: t.col.lastChecked, cell: (s) => checkedCell(s.last_checked, '—') },
-                  {
-                    header: t.col.actions,
-                    cell: (s) => (
-                      <div className="cell-actions">
-                        <Button disabled={busy || s.last_checked === todayInSweden()} onClick={() => void markChecked(s)} aria-label={`${t.markChecked}: ${s.title}`}>
-                          {t.markChecked}
-                        </Button>
-                        <Button variant="text" onClick={() => setEditing(s)} aria-label={fmt(t.editSourceNamed, { title: s.title })}>
-                          {c.actions.edit}
-                        </Button>
-                      </div>
-                    ),
-                  },
-                ]}
-              />
+              <>
+                <DataTable
+                  caption={fmt(t.sourcesCaption, { count: allSources.length })}
+                  rows={sourcesShown}
+                  rowKey={(s) => s.id}
+                  columns={[
+                    { header: t.col.title, rowHeader: true, cell: (s) => <a href={s.url}>{s.title}</a> },
+                    { header: t.col.publisher, cell: (s) => s.publisher },
+                    { header: t.col.kind, cell: (s) => <Badge kind={s.kind} /> },
+                    { header: t.col.lastChecked, cell: (s) => checkedCell(s.last_checked, '—') },
+                    {
+                      header: t.col.actions,
+                      cell: (s) => (
+                        <div className="cell-actions">
+                          <Button disabled={busy || s.last_checked === todayInSweden()} onClick={() => void markChecked(s)} aria-label={`${t.markChecked}: ${s.title}`}>
+                            {t.markChecked}
+                          </Button>
+                          <Button variant="text" onClick={() => setEditing(s)} aria-label={fmt(t.editSourceNamed, { title: s.title })}>
+                            {c.actions.edit}
+                          </Button>
+                        </div>
+                      ),
+                    },
+                  ]}
+                />
+                {sourcesTotalPages > 1 && (
+                  <Pagination
+                    currentPage={sourcesPage}
+                    totalPages={sourcesTotalPages}
+                    onPageChange={handleSourcesPageChange}
+                    pageSize={pageSize}
+                    totalItems={allSources.length}
+                  />
+                )}
+              </>
             )}
           </Section>
         </div>

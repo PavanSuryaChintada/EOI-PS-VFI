@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { formatNumber, keyCounts, labelOf, listAt, numAt, percent, readMetrics, recordAt, shortDay, type Metrics } from '../../domain/admin'
-import { BarList, ColumnChart, Funnel, type Datum } from '../../shared/charts'
+import { AreaChart, BarList, ColumnChart, DonutChart, Funnel, LineChart, type Datum } from '../../shared/charts'
 import type { Json } from '../../shared/db.types'
 import { formatDate } from '../../shared/format'
 import { fmt, useLoc, useStrings } from '../../shared/i18n'
@@ -123,16 +123,10 @@ export function ImpactDashboard() {
           <Section title={t.activity}>
             <p className="meta-line">{t.activityLede}</p>
             <div className="chart-grid">
-              {(
-                [
-                  ['signups', t.signups],
-                  ['tasks_done', t.tasksDone],
-                  ['registrations', t.registrationsWeekly],
-                  ['checkins', t.checkins],
-                ] as const
-              ).map(([key, title]) => (
-                <ColumnChart key={key} title={title} data={weekly(a, key)} valueLabel={title.toLowerCase()} periodLabel={t.week} {...common3} />
-              ))}
+              <AreaChart title={t.signups} data={weekly(a, 'signups')} valueLabel={t.signups.toLowerCase()} periodLabel={t.week} {...common3} />
+              <LineChart title={t.tasksDone} data={weekly(a, 'tasks_done')} valueLabel={t.tasksDone.toLowerCase()} periodLabel={t.week} {...common3} />
+              <ColumnChart title={t.registrationsWeekly} data={weekly(a, 'registrations')} valueLabel={t.registrationsWeekly.toLowerCase()} periodLabel={t.week} {...common3} />
+              <AreaChart title={t.checkins} data={weekly(a, 'checkins')} valueLabel={t.checkins.toLowerCase()} periodLabel={t.week} color="var(--color-accent)" {...common3} />
             </div>
           </Section>
 
@@ -150,16 +144,9 @@ export function ImpactDashboard() {
 
           <Section title={t.who}>
             <div className="chart-grid">
-              {(
-                [
-                  ['by_situation', t.bySituation, c.situation],
-                  ['by_stage', t.byStage, c.stage],
-                  ['by_language', t.byLanguage, LANG_NAMES],
-                ] as const
-              ).map(([key, title, names]) => {
-                const rows = shares(a, key, names)
-                return <BarList key={key} title={title} data={rows} total={total(rows)} valueLabel={t.people} labelHead={t.group} {...common3} />
-              })}
+              <BarList title={t.bySituation} data={shares(a, 'by_situation', c.situation)} total={total(shares(a, 'by_situation', c.situation))} valueLabel={t.people} labelHead={t.group} {...common3} />
+              <DonutChart title={t.byStage} data={shares(a, 'by_stage', c.stage)} valueLabel={t.people} labelHead={t.group} {...common3} />
+              <BarList title={t.byLanguage} data={shares(a, 'by_language', LANG_NAMES)} total={total(shares(a, 'by_language', LANG_NAMES))} valueLabel={t.people} labelHead={t.group} {...common3} />
             </div>
           </Section>
 
@@ -194,20 +181,20 @@ export function ImpactDashboard() {
 
           <Section title={t.eventsHeading}>
             <div className="chart-grid">
-              <BarList
+              <DonutChart
                 title={t.byCategory}
                 data={keyCounts(a, 'events_by_category', 'registrations').map((d) => ({ label: labelOf(c.category, d.key), value: d.value }))}
                 valueLabel={t.registrations}
                 labelHead={t.category}
                 {...common3}
               />
-              <BarList
+              <ColumnChart
                 title={t.ratings}
                 data={listAt(a, 'rating_distribution')
                   .map((r) => ({ label: fmt(t.ratingLabel, { n: numAt(r, 'rating') }), value: numAt(r, 'count') }))
                   .reverse()}
                 valueLabel={t.responses}
-                labelHead={t.rating}
+                periodLabel={t.rating}
                 {...common3}
               />
             </div>

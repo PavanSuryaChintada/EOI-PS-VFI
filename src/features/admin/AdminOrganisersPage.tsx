@@ -1,10 +1,11 @@
+import { useState } from 'react'
 import { formatDate } from '../../shared/format'
 import { fmt, useStrings } from '../../shared/i18n'
 import { common } from '../../shared/strings'
 import { supabase, unwrap } from '../../shared/supabase'
 import { useQuery } from '../../shared/useQuery'
 import type { Tables } from '../../shared/db.types'
-import { Badge, Card, DataTable, EmptyState, ErrorState, Loading, Section } from '../../shared/ui'
+import { Badge, Card, DataTable, EmptyState, ErrorState, Loading, Pagination, Section } from '../../shared/ui'
 import { useUi } from '../../state/ui'
 import { AdminTop } from './ConsoleTop'
 import { InvitationsPanel } from './InvitationsPanel'
@@ -61,8 +62,18 @@ export default function AdminOrganisersPage() {
     [],
   )
   const { run, busy, banner } = useAction()
+  const [currentPage, setCurrentPage] = useState(1)
+  const pageSize = 20
+
   const pending = (data ?? []).filter((o) => o.status === 'pending')
   const reviewed = (data ?? []).filter((o) => o.status !== 'pending')
+  const totalPages = Math.ceil(reviewed.length / pageSize)
+  const shown = reviewed.slice((currentPage - 1) * pageSize, currentPage * pageSize)
+
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
 
   return (
     <>
@@ -87,21 +98,32 @@ export default function AdminOrganisersPage() {
             {reviewed.length === 0 ? (
               <EmptyState title={t.reviewedEmpty} />
             ) : (
-              <DataTable
-                caption={fmt(t.reviewedCaption, { count: reviewed.length })}
-                rows={reviewed}
-                rowKey={(o) => o.id}
-                columns={[
-                  { header: t.col.name, rowHeader: true, cell: (o) => o.name },
-                  { header: t.col.kind, cell: (o) => c.organiserKind[o.kind] },
-                  {
-                    header: t.col.status,
-                    cell: (o) => (o.status === 'approved' ? <Badge kind="verified" /> : <Badge kind="neutral">{c.approval[o.status]}</Badge>),
-                  },
-                  { header: t.col.reviewed, cell: (o) => <span className="cell-nowrap">{o.reviewed_at ? formatDate(o.reviewed_at, lang) : '—'}</span> },
-                  { header: t.col.note, cell: (o) => o.review_note ?? '—' },
-                ]}
-              />
+              <>
+                <DataTable
+                  caption={fmt(t.reviewedCaption, { count: reviewed.length })}
+                  rows={shown}
+                  rowKey={(o) => o.id}
+                  columns={[
+                    { header: t.col.name, rowHeader: true, cell: (o) => o.name },
+                    { header: t.col.kind, cell: (o) => c.organiserKind[o.kind] },
+                    {
+                      header: t.col.status,
+                      cell: (o) => (o.status === 'approved' ? <Badge kind="verified" /> : <Badge kind="neutral">{c.approval[o.status]}</Badge>),
+                    },
+                    { header: t.col.reviewed, cell: (o) => <span className="cell-nowrap">{o.reviewed_at ? formatDate(o.reviewed_at, lang) : '—'}</span> },
+                    { header: t.col.note, cell: (o) => o.review_note ?? '—' },
+                  ]}
+                />
+                {totalPages > 1 && (
+                  <Pagination
+                    currentPage={currentPage}
+                    totalPages={totalPages}
+                    onPageChange={handlePageChange}
+                    pageSize={pageSize}
+                    totalItems={reviewed.length}
+                  />
+                )}
+              </>
             )}
           </Section>
           <InvitationsPanel roles={['organiser', 'content_admin']} lede={i.adminLede} />

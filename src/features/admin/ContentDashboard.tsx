@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { formatNumber, keyCounts, listAt, numAt, recordAt } from '../../domain/admin'
-import { BarList } from '../../shared/charts'
+import { AreaChart, DonutChart } from '../../shared/charts'
 import { formatDate, isStale } from '../../shared/format'
 import { fmt, useLoc, useStrings } from '../../shared/i18n'
 import { supabase, unwrap } from '../../shared/supabase'
@@ -60,7 +60,7 @@ export function ContentDashboard() {
             ]}
           />
           <div className="chart-grid">
-            <BarList
+            <DonutChart
               title={t.freshness}
               caption={t.freshnessCaption}
               data={keyCounts(data.m, 'freshness').map((d) => ({ label: fmt(t.ageBucket, { range: d.key }), value: d.value }))}
@@ -68,7 +68,7 @@ export function ContentDashboard() {
               labelHead={t.age}
               tableLabel={t.showTable}
             />
-            <BarList
+            <AreaChart
               title={t.guidesByTopic}
               data={byArea.map((r) => {
                 const key = String(r.key)
@@ -80,7 +80,7 @@ export function ContentDashboard() {
                 }
               })}
               valueLabel={t.guides}
-              labelHead={t.topic}
+              periodLabel={t.topic}
               tableLabel={t.showTable}
             />
           </div>
