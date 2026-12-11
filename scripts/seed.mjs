@@ -21,6 +21,7 @@ export const DEMO_USERS = [
   { email: 'organiser@example.com', display_name: 'Sara (demo organiser)' },
   { email: 'organiser2@example.com', display_name: 'Johan (demo organiser)' },
   { email: 'applicant@example.com', display_name: 'Priya (demo applicant)' },
+  { email: 'content@example.com', display_name: 'Noor (demo content admin)' },
   { email: 'admin@example.com', display_name: 'Lina (demo administrator)' },
   { email: 'superadmin@example.com', display_name: 'Erik (demo super admin)' },
 ]

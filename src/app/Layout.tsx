@@ -183,7 +183,7 @@ function MainNav({ menuOpen, onToggleMenu }: { menuOpen: boolean; onToggleMenu: 
     { to: '/groups', label: t.nav.groups, show: true },
     { to: '/my-events', label: t.nav.myEvents, show: signedIn },
     { to: '/organiser', label: t.nav.organiser, show: role === 'organiser' },
-    { to: '/admin', label: t.nav.admin, show: role === 'admin' || role === 'super_admin' },
+    { to: '/admin', label: t.nav.admin, show: role === 'admin' || role === 'super_admin' || role === 'content_admin' },
     { to: '/super', label: t.nav.superAdmin, show: role === 'super_admin' },
     {
       to: '/notifications',

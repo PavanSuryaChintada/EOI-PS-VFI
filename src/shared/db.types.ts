@@ -1142,6 +1142,64 @@ export type Database = {
           },
         ]
       }
+      role_invitations: {
+        Row: {
+          accepted_at: string | null
+          accepted_by: string | null
+          created_at: string
+          email: string
+          expires_at: string
+          id: string
+          invited_by: string | null
+          note: string | null
+          revoked_at: string | null
+          role: Database["public"]["Enums"]["app_role"]
+          token: string
+        }
+        ComputedFields: never
+        Insert: {
+          accepted_at?: string | null
+          accepted_by?: string | null
+          created_at?: string
+          email: string
+          expires_at?: string
+          id?: string
+          invited_by?: string | null
+          note?: string | null
+          revoked_at?: string | null
+          role: Database["public"]["Enums"]["app_role"]
+          token?: string
+        }
+        Update: {
+          accepted_at?: string | null
+          accepted_by?: string | null
+          created_at?: string
+          email?: string
+          expires_at?: string
+          id?: string
+          invited_by?: string | null
+          note?: string | null
+          revoked_at?: string | null
+          role?: Database["public"]["Enums"]["app_role"]
+          token?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "role_invitations_accepted_by_fkey"
+            columns: ["accepted_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "role_invitations_invited_by_fkey"
+            columns: ["invited_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       saved_items: {
         Row: {
           created_at: string
@@ -1215,6 +1273,11 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      accept_invitation: {
+        Args: { p_token: string }
+        Returns: Database["public"]["Enums"]["app_role"]
+      }
+      admin_analytics: { Args: { p_weeks?: number }; Returns: Json }
       answer_question: {
         Args: { p_answer: string; p_question: string }
         Returns: undefined
@@ -1255,6 +1318,7 @@ export type Database = {
           members: number
         }[]
       }
+      content_metrics: { Args: Record<PropertyKey, never>; Returns: Json }
       delete_my_account: {
         Args: Record<PropertyKey, never>
         Returns: undefined
@@ -1285,7 +1349,43 @@ export type Database = {
         }[]
       }
       export_my_data: { Args: Record<PropertyKey, never>; Returns: Json }
+      invitation_preview: {
+        Args: { p_token: string }
+        Returns: {
+          email_hint: string
+          expires_at: string
+          open: boolean
+          role: Database["public"]["Enums"]["app_role"]
+        }[]
+      }
+      invite_role: {
+        Args: {
+          p_email: string
+          p_note?: string
+          p_role: Database["public"]["Enums"]["app_role"]
+        }
+        Returns: {
+          accepted_at: string | null
+          accepted_by: string | null
+          created_at: string
+          email: string
+          expires_at: string
+          id: string
+          invited_by: string | null
+          note: string | null
+          revoked_at: string | null
+          role: Database["public"]["Enums"]["app_role"]
+          token: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "role_invitations"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_content_editor: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_event_organiser: { Args: { p_event: string }; Returns: boolean }
       is_member: { Args: { p_community: string }; Returns: boolean }
       is_registered: { Args: { p_event: string }; Returns: boolean }
@@ -1410,6 +1510,7 @@ export type Database = {
         Args: { p_approve: boolean; p_note?: string; p_organiser: string }
         Returns: undefined
       }
+      revoke_invitation: { Args: { p_invitation: string }; Returns: undefined }
       set_event_networking: {
         Args: { p_event: string; p_opt_in: boolean }
         Returns: undefined
@@ -1422,9 +1523,10 @@ export type Database = {
         Returns: undefined
       }
       setting_int: { Args: { p_key: string }; Returns: number }
+      system_overview: { Args: { p_days?: number }; Returns: Json }
     }
     Enums: {
-      app_role: "user" | "organiser" | "admin" | "super_admin"
+      app_role: "user" | "organiser" | "content_admin" | "admin" | "super_admin"
       approval_status: "pending" | "approved" | "rejected"
       arrival_stage: "pre_arrival" | "recently_arrived" | "settled"
       event_category:
@@ -1591,7 +1693,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["user", "organiser", "admin", "super_admin"],
+      app_role: ["user", "organiser", "content_admin", "admin", "super_admin"],
       approval_status: ["pending", "approved", "rejected"],
       arrival_stage: ["pre_arrival", "recently_arrived", "settled"],
       event_category: [

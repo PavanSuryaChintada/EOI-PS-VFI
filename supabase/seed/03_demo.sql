@@ -11,6 +11,7 @@ delete from public.events;          -- cascades registrations, feedback, resourc
 delete from public.organisers;
 delete from public.user_checklist_tasks;
 delete from public.saved_items;
+delete from public.role_invitations;
 
 create temporary table demo_users on commit drop as
   select email, id from auth.users where email like '%@example.com';
@@ -36,6 +37,7 @@ update public.profiles set role = 'organiser', situation = 'professional', stage
 where id in (pg_temp.uid('organiser@example.com'), pg_temp.uid('organiser2@example.com'));
 update public.profiles set situation = 'family', stage = 'settled', municipality_id = 'vasteras'
 where id = pg_temp.uid('applicant@example.com');
+update public.profiles set role = 'content_admin' where id = pg_temp.uid('content@example.com');
 update public.profiles set role = 'admin' where id = pg_temp.uid('admin@example.com');
 update public.profiles set role = 'super_admin' where id = pg_temp.uid('superadmin@example.com');
 

@@ -112,6 +112,7 @@ export const common = defineStrings({
       user: 'Member',
       organiser: 'Organiser',
       admin: 'Admin',
+      content_admin: 'Content admin',
       super_admin: 'Super admin',
     },
     situation: {
@@ -299,6 +300,7 @@ export const common = defineStrings({
       user: 'Medlem',
       organiser: 'Arrangör',
       admin: 'Administratör',
+      content_admin: 'Innehållsadministratör',
       super_admin: 'Superadministratör',
     },
     situation: {
@@ -486,6 +488,7 @@ export const common = defineStrings({
       user: 'सदस्य',
       organiser: 'आयोजक',
       admin: 'एडमिन',
+      content_admin: 'कंटेंट एडमिन',
       super_admin: 'सुपर एडमिन',
     },
     situation: {

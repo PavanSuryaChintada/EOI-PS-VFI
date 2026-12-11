@@ -20,6 +20,7 @@ const CommunityPage = lazy(() => import('../features/communities/CommunityPage')
 const NotificationsPage = lazy(() => import('../features/notifications/NotificationsPage'))
 const SignInPage = lazy(() => import('../features/auth/SignInPage'))
 const SignUpPage = lazy(() => import('../features/auth/SignUpPage'))
+const InvitePage = lazy(() => import('../features/auth/InvitePage'))
 const AccountPage = lazy(() => import('../features/account/AccountPage'))
 const OrganiserHomePage = lazy(() => import('../features/organiser/OrganiserHomePage'))
 const OrganiserApplyPage = lazy(() => import('../features/organiser/OrganiserApplyPage'))
@@ -42,6 +43,8 @@ const ContactPage = lazy(() => import('../features/static/ContactPage'))
 const NotFoundPage = lazy(() => import('../features/static/NotFoundPage'))
 
 const ADMINS = ['admin', 'super_admin'] as const
+// Content admins maintain the information base (D-32): dashboard + information pages only.
+const CONTENT_EDITORS = ['content_admin', 'admin', 'super_admin'] as const
 
 /** Every route in BUILD_CONTRACT §3 (+ addendum: /events/:id/live, /my-events/:id/certificate). */
 export function AppRoutes() {
@@ -49,6 +52,7 @@ export function AppRoutes() {
   const organiser = (el: ReactNode) => <RequireRole roles={['organiser']}>{el}</RequireRole>
   const admin = (el: ReactNode) => <RequireRole roles={[...ADMINS]}>{el}</RequireRole>
   const superAdmin = (el: ReactNode) => <RequireRole roles={['super_admin']}>{el}</RequireRole>
+  const contentEditor = (el: ReactNode) => <RequireRole roles={[...CONTENT_EDITORS]}>{el}</RequireRole>
 
   return (
     <Routes>
@@ -70,6 +74,7 @@ export function AppRoutes() {
         <Route path="notifications" element={auth(<NotificationsPage />)} />
         <Route path="sign-in" element={<SignInPage />} />
         <Route path="sign-up" element={<SignUpPage />} />
+        <Route path="invite/:token" element={<InvitePage />} />
         <Route path="account" element={auth(<AccountPage />)} />
         {/* Non-organisers see the apply prompt on this page, so it only needs sign-in. */}
         <Route path="organiser" element={auth(<OrganiserHomePage />)} />
@@ -77,11 +82,11 @@ export function AppRoutes() {
         <Route path="organiser/events/new" element={organiser(<OrganiserEventFormPage />)} />
         <Route path="organiser/events/:id/edit" element={organiser(<OrganiserEventFormPage />)} />
         <Route path="organiser/events/:id" element={organiser(<OrganiserEventManagePage />)} />
-        <Route path="admin" element={admin(<AdminHomePage />)} />
+        <Route path="admin" element={contentEditor(<AdminHomePage />)} />
         <Route path="admin/events" element={admin(<AdminEventsPage />)} />
         <Route path="admin/organisers" element={admin(<AdminOrganisersPage />)} />
-        <Route path="admin/info" element={admin(<AdminInfoPage />)} />
-        <Route path="admin/info/:id" element={admin(<AdminInfoEditPage />)} />
+        <Route path="admin/info" element={contentEditor(<AdminInfoPage />)} />
+        <Route path="admin/info/:id" element={contentEditor(<AdminInfoEditPage />)} />
         <Route path="admin/reports" element={admin(<AdminReportsPage />)} />
         <Route path="super" element={superAdmin(<SuperUsersPage />)} />
         <Route path="super/audit" element={superAdmin(<SuperAuditPage />)} />

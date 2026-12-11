@@ -130,3 +130,9 @@ The owner asked for an embassy-portal look (references: Embassy of India Stockho
 - Images: `categoryImage(category)` from `src/shared/media.ts` returns `{ src, width, height, alt, credit, creditUrl }` or null. Use on event cards (lazy-loaded, fixed aspect ratio 16:9, `object-fit: cover`) and the event detail page (with a small visible credit line linking to `creditUrl`). Alt text via `alt[lang]`.
 - Header search sends people to `/info?q=<query>`; the information index must read `q` and show matching items.
 - Feature CSS uses tokens (`var(--…)`) only, never raw hex.
+
+## 10. Addendum v1.3 — roles, invitations, dashboards (11 Dec 2026)
+- Roles: `user`, `organiser`, `content_admin` (new), `admin`, `super_admin`. Routes `/admin` and `/admin/info*` accept `content_admin`; other `/admin/*` stay admin-only.
+- Invitations by email and `/invite/:token` (lead-owned page in `src/features/auth/InvitePage.tsx`). Error codes: `already_invited`, `invalid_role`, `invitation_invalid`, `invitation_used`, `invitation_expired`, `invitation_wrong_email`.
+- Dashboards: build exactly as `docs/DASHBOARDS.md` with `src/shared/charts.tsx` (`ColumnChart`, `BarList`, `Funnel`) and `.stat-grid` tiles; `.chart-grid` lays out two charts per row on desktop.
+- Demo accounts now include `content@example.com` (content admin). Seed adds synthetic activity (`04_synthetic_activity.sql`).

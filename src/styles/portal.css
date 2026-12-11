@@ -1287,3 +1287,167 @@
 .topic-accent {
   border-left: 6px solid var(--topic, var(--color-primary));
 }
+
+/* ================= Charts (src/shared/charts.tsx) ================= */
+.chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-5);
+  background: var(--color-paper);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.chart__title {
+  font-weight: var(--weight-bold);
+  color: var(--color-ink);
+}
+
+.chart__svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.chart__axis {
+  stroke: var(--color-border);
+  stroke-width: 1;
+}
+
+.chart__hit {
+  fill: transparent;
+}
+
+.chart__mark:hover .chart__hit,
+.chart__mark:focus-visible .chart__hit {
+  fill: var(--color-band);
+}
+
+.chart__mark:focus-visible {
+  outline: none;
+}
+
+.chart__value {
+  font-size: 13px;
+  font-weight: var(--weight-semibold);
+  fill: var(--color-ink);
+}
+
+.chart__tick {
+  font-size: 12px;
+  fill: var(--color-ink-muted);
+}
+
+.chart__caption {
+  font-size: var(--text-small);
+  color: var(--color-ink-muted);
+}
+
+.chart__table summary {
+  cursor: pointer;
+  color: var(--color-link);
+  font-size: var(--text-small);
+  text-decoration: underline;
+}
+
+.chart__table table {
+  margin-top: var(--space-2);
+  border-collapse: collapse;
+  font-size: var(--text-small);
+}
+
+.chart__table th,
+.chart__table td {
+  padding: var(--space-1) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.barlist,
+.funnel {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.barlist li,
+.funnel li {
+  display: grid;
+  grid-template-columns: minmax(7rem, 11rem) 1fr minmax(4.5rem, auto);
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.barlist__label,
+.funnel__label {
+  font-size: 0.9375rem;
+  color: var(--color-ink);
+}
+
+.barlist__track,
+.funnel__track {
+  height: 0.875rem;
+  background: var(--color-surface);
+  border-radius: 0 4px 4px 0;
+}
+
+.barlist__bar,
+.funnel__bar {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  border-radius: 0 4px 4px 0;
+}
+
+.funnel__bar {
+  background: var(--color-primary);
+}
+
+.barlist__value,
+.funnel__value {
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
+  text-align: right;
+}
+
+.barlist__share {
+  font-weight: var(--weight-regular);
+  color: var(--color-ink-muted);
+}
+
+.funnel__step {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: var(--weight-regular);
+  color: var(--color-ink-muted);
+}
+
+@media (max-width: 599px) {
+  .barlist li,
+  .funnel li {
+    grid-template-columns: 1fr auto;
+  }
+
+  .barlist__track,
+  .funnel__track {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+.chart-grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 900px) {
+  .chart-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
