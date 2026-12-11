@@ -1544,3 +1544,318 @@
 .site-footer__notice strong {
   color: var(--color-paper);
 }
+
+/* ================= v5 professional surfaces (owner: "the UI is just cards") =================
+   Content sits on a soft grey canvas; components are raised white surfaces with real depth;
+   key figures sit on solid brand navy; tables have navy headers; charts use a navy ramp. */
+:root {
+  --color-canvas: #f2f4f8;
+  --surface-border: #dfe4ec;
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.06), 0 2px 6px rgba(16, 24, 40, 0.08);
+  --shadow-card-hover: 0 6px 18px rgba(16, 24, 40, 0.14);
+}
+
+.site-main {
+  background: var(--color-canvas);
+}
+
+.breadcrumbs,
+.page-header {
+  background: var(--color-paper);
+}
+
+/* Raised surfaces */
+.card,
+.tile,
+.chart,
+.audience-card,
+.auth-card,
+.service-strip,
+.stat-grid li,
+.panel,
+.auth-aside,
+.table-wrap {
+  background: var(--color-paper);
+  border: 1px solid var(--surface-border);
+  border-radius: 10px;
+  box-shadow: var(--shadow-card);
+}
+
+.tile,
+.audience-card,
+.card--link {
+  transition: box-shadow var(--motion-fade), transform var(--motion-fade), border-color var(--motion-fade);
+}
+
+.tile:hover,
+.audience-card:hover,
+.card--link:hover {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile:hover,
+  .audience-card:hover,
+  .card--link:hover {
+    transform: none;
+  }
+}
+
+html[data-motion='reduce'] .tile:hover,
+html[data-motion='reduce'] .audience-card:hover,
+html[data-motion='reduce'] .card--link:hover {
+  transform: none;
+}
+
+/* Keep the topic and audience colour rules visible on the raised surfaces */
+.tile {
+  border-top: 4px solid var(--topic, var(--color-primary));
+}
+
+.audience-card {
+  border-bottom-width: 6px;
+}
+
+/* Side panels: accent edge instead of a pale fill */
+.panel,
+.auth-aside {
+  border-top: 4px solid var(--color-primary);
+}
+
+/* Key figures on solid brand navy */
+.stat-grid li {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  border-left: 6px solid var(--color-accent);
+  color: var(--color-on-navy-muted);
+}
+
+.stat-grid li .stat__value,
+.stat-grid li .stat__value small {
+  color: var(--color-paper);
+}
+
+.stat-grid li .stat__label {
+  color: var(--color-paper);
+  font-weight: var(--weight-semibold);
+}
+
+.stat-grid li .stat__note,
+.stat-grid li span {
+  color: var(--color-on-navy-muted);
+}
+
+.stat-grid li .stat__tag {
+  align-self: flex-start;
+  padding: 0 var(--space-2);
+  border-radius: 4px;
+  background: var(--color-accent);
+  color: var(--color-primary);
+  font-weight: var(--weight-bold);
+}
+
+/* Charts: titled panels, a navy ramp, firmer tracks */
+.chart__title {
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--surface-border);
+  font-size: 1.0625rem;
+  color: var(--color-primary);
+}
+
+.barlist__track,
+.funnel__track {
+  height: 0.875rem;
+  background: #e4e9f1;
+}
+
+.barlist__bar,
+.funnel__bar {
+  border-radius: 0 4px 4px 0;
+}
+
+.funnel li:nth-child(1) .funnel__bar { background: #1b2a4a; }
+.funnel li:nth-child(2) .funnel__bar { background: #2c3e66; }
+.funnel li:nth-child(3) .funnel__bar { background: #3d5384; }
+.funnel li:nth-child(4) .funnel__bar { background: #4f68a2; }
+.funnel li:nth-child(5) .funnel__bar { background: #6680bd; }
+.funnel li:nth-child(6) .funnel__bar { background: #7f97cf; }
+
+/* Data tables: navy header row, zebra rows, row hover */
+.data-table thead th {
+  background: var(--color-primary);
+  color: var(--color-paper);
+  border-color: var(--color-primary);
+  font-weight: var(--weight-semibold);
+}
+
+.data-table tbody tr:nth-child(even) {
+  background: #f7f9fc;
+}
+
+.data-table tbody tr:hover {
+  background: #eef3fb;
+}
+
+.data-table caption {
+  color: var(--color-primary);
+  font-weight: var(--weight-bold);
+}
+
+/* Lists of events and items read as a clean list on a raised surface */
+.event-rows {
+  padding: 0 var(--space-4);
+  background: var(--color-paper);
+  border: 1px solid var(--surface-border);
+  border-radius: 10px;
+  box-shadow: var(--shadow-card);
+}
+
+.event-row:last-child {
+  border-bottom: 0;
+}
+
+.event-row:first-child {
+  border-top: 0;
+}
+
+/* Section headings get a short accent rule, like the page title */
+.home-section > h2,
+.section-head h2,
+.section > h2 {
+  position: relative;
+  padding-left: var(--space-4);
+}
+
+.home-section > h2::before,
+.section-head h2::before,
+.section > h2::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.2em;
+  bottom: 0.2em;
+  width: 5px;
+  border-radius: 3px;
+  background: var(--color-accent);
+}
+
+/* Compact inline row actions in tables (role select + button on one line) */
+.data-table .cell-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.data-table .cell-actions .field__input,
+.data-table .cell-select {
+  min-height: 2.5rem;
+  width: auto;
+  min-width: 9rem;
+  padding-block: 0;
+}
+
+.data-table .cell-actions .btn {
+  min-height: 2.5rem;
+  padding: 0 var(--space-3);
+  white-space: nowrap;
+}
+
+.data-table td,
+.data-table th {
+  vertical-align: middle;
+}
+
+/* Key figures stay solid white on navy (the gradient text from the redesign is unreadable there) */
+.stat-grid li .stat__value {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+  color: var(--color-paper);
+}
+
+/* Pagination (src/shared/ui/Pagination.tsx) */
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-paper);
+  border: 1px solid var(--surface-border);
+  border-radius: 10px;
+  box-shadow: var(--shadow-card);
+}
+
+.pagination__info {
+  color: var(--color-ink-muted);
+  font-size: 0.9375rem;
+}
+
+.pagination__controls,
+.pagination__pages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pagination__btn,
+.pagination__page {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-control);
+  background: var(--color-paper);
+  color: var(--color-primary);
+  font: inherit;
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+.pagination__btn:hover:not(:disabled),
+.pagination__page:hover {
+  background: var(--color-band);
+  border-color: var(--color-primary);
+}
+
+.pagination__btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pagination__page--active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-paper);
+}
+
+.pagination__ellipsis {
+  padding: 0 var(--space-1);
+  color: var(--color-ink-muted);
+}
+
+.pagination__size {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.9375rem;
+}
+
+.pagination__select {
+  min-height: 2.5rem;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-control);
+  font: inherit;
+}

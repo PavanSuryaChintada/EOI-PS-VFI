@@ -2,6 +2,7 @@ import { defineStrings } from '../../shared/i18n'
 
 export const strings = defineStrings({
   en: {
+    showSynthetic: 'Show synthetic demo users',
     nav: { label: 'Super admin', sectionNav: 'Super admin pages', users: 'Governance', audit: 'Audit log', settings: 'Settings' },
     govTitle: 'Platform governance',
     govLede: 'Roles, invitations, recorded changes and review queues across the platform.',
@@ -104,6 +105,7 @@ export const strings = defineStrings({
     settingsSaved: 'Settings saved.',
   },
   sv: {
+    showSynthetic: 'Visa syntetiska demoanvändare',
     nav: { label: 'Superadmin', sectionNav: 'Superadminsidor', users: 'Styrning', audit: 'Händelselogg', settings: 'Inställningar' },
     govTitle: 'Styrning av tjänsten',
     govLede: 'Roller, inbjudningar, registrerade ändringar och granskningsköer i hela tjänsten.',
@@ -206,6 +208,7 @@ export const strings = defineStrings({
     settingsSaved: 'Inställningarna är sparade.',
   },
   hi: {
+    showSynthetic: 'काल्पनिक डेमो उपयोगकर्ता दिखाएँ',
     nav: { label: 'सुपर एडमिन', sectionNav: 'सुपर एडमिन के पेज', users: 'संचालन', audit: 'ऑडिट लॉग', settings: 'सेटिंग्स' },
     govTitle: 'प्लेटफ़ॉर्म का संचालन',
     govLede: 'पूरे प्लेटफ़ॉर्म की भूमिकाएँ, निमंत्रण, दर्ज बदलाव और समीक्षा की कतारें।',

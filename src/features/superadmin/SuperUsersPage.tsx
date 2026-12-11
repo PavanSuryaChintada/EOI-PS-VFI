@@ -7,7 +7,7 @@ import { fmt, useStrings } from '../../shared/i18n'
 import { common } from '../../shared/strings'
 import { supabase, unwrap } from '../../shared/supabase'
 import { useQuery } from '../../shared/useQuery'
-import { Button, DataTable, EmptyState, ErrorState, LinkButton, Loading, Section, TextField } from '../../shared/ui'
+import { Button, Checkbox, DataTable, EmptyState, ErrorState, LinkButton, Loading, Pagination, Section, TextField } from '../../shared/ui'
 import { useSession } from '../../state/session'
 import { useUi } from '../../state/ui'
 import { ConfirmBox } from '../admin/ConfirmBox'
@@ -19,6 +19,8 @@ import { SuperTop } from './SuperTop'
 
 type Role = Enums<'app_role'>
 const ROLES: Role[] = ['user', 'organiser', 'content_admin', 'admin', 'super_admin']
+
+const PAGE_SIZE = 15
 
 const loadUsers = async (search: string) => unwrap(await supabase.rpc('list_users', { p_search: search || undefined }))
 type User = Awaited<ReturnType<typeof loadUsers>>[number]
@@ -35,10 +37,18 @@ function UsersSection({ onChanged }: { onChanged: () => void }) {
   const { run, busy, banner } = useAction()
   const [picked, setPicked] = useState<Record<string, Role>>({})
   const [confirm, setConfirm] = useState<{ user: User; role: Role } | null>(null)
+  const [page, setPage] = useState(1)
+  const [showSynthetic, setShowSynthetic] = useState(false)
+  // Synthetic demo users (D-34) are hidden unless asked for; the list is paged.
+  const visible = (data ?? []).filter((u) => showSynthetic || !u.email.startsWith('zz-synth-'))
+  const totalPages = Math.max(1, Math.ceil(visible.length / PAGE_SIZE))
+  const current = Math.min(page, totalPages)
+  const pageRows = visible.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE)
 
   const submit = (e: FormEvent) => {
     e.preventDefault()
     setSearch(input.trim())
+    setPage(1)
   }
   const change = async ({ user, role }: { user: User; role: Role }) => {
     const code = await run(() => supabase.rpc('set_user_role', { p_user: user.id, p_role: role }), fmt(t.roleChanged, { email: user.email, role: c.roles[role] }))
@@ -55,6 +65,14 @@ function UsersSection({ onChanged }: { onChanged: () => void }) {
         <Button type="submit">{t.searchButton}</Button>
       </form>
       <p className="meta-line">{t.usersLimit}</p>
+      <Checkbox
+        label={t.showSynthetic}
+        checked={showSynthetic}
+        onChange={(e) => {
+          setShowSynthetic(e.target.checked)
+          setPage(1)
+        }}
+      />
       {banner}
       {confirm && (
         <ConfirmBox
@@ -69,12 +87,13 @@ function UsersSection({ onChanged }: { onChanged: () => void }) {
       {loading && !data && <Loading />}
       {error && <ErrorState onRetry={reload} />}
       {data &&
-        (data.length === 0 ? (
+        (visible.length === 0 ? (
           <EmptyState title={t.noUsers} />
         ) : (
+          <>
           <DataTable
-            caption={fmt(t.usersCaption, { count: data.length })}
-            rows={data}
+            caption={fmt(t.usersCaption, { count: visible.length })}
+            rows={pageRows}
             rowKey={(u) => u.id}
             columns={[
               { header: t.col.email, rowHeader: true, cell: (u) => u.email },
@@ -110,6 +129,8 @@ function UsersSection({ onChanged }: { onChanged: () => void }) {
               },
             ]}
           />
+          <Pagination currentPage={current} totalPages={totalPages} onPageChange={setPage} totalItems={visible.length} pageSize={PAGE_SIZE} />
+          </>
         ))}
     </Section>
   )
